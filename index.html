@@ -1,4 +1,5 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -6,34 +7,53 @@
 <title>CINEPLAY+ | Filmes e séries</title>
 <style>
 :root{--bg:#090909;--panel:#171717;--red:#e50914;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:16px Arial,sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;background:#080808;position:sticky;top:0;z-index:2}
-.logo{font-size:27px;font-weight:900;letter-spacing:1px;color:var(--red)}nav{display:flex;gap:20px;color:#ddd;font-size:14px}
-button,.btn{border:0;background:var(--red);color:white;padding:12px 18px;border-radius:5px;font-weight:bold;cursor:pointer;text-decoration:none}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;color:var(--red)}
+nav{display:flex;gap:20px;color:#ddd;font-size:14px}
+button,.btn{border:0;background:var(--red);color:white;padding:12px 18px;border-radius:5px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
 .hero{padding:75px 7% 65px;background:linear-gradient(90deg,#090909 20%,#090909bb 65%,#09090955),linear-gradient(0deg,#090909,#282020);min-height:330px}
-.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 12px}.hero p{max-width:560px;color:#ddd;line-height:1.5}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 12px}
+.hero p{max-width:560px;color:#ddd;line-height:1.5}
 .tag{color:#ffb7b7;font-weight:bold;letter-spacing:2px;font-size:12px}
-section{padding:24px 6%}.section-title{font-size:21px;margin:0 0 18px}
+section{padding:24px 6%}
+.section-title{font-size:21px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
 .poster{height:210px;border-radius:8px;background:linear-gradient(145deg,#393939,#151515);display:flex;align-items:end;padding:14px;box-shadow:0 5px 18px #0008}
-.poster strong{font-size:15px}.poster small{display:block;color:#bbb;margin-top:5px}
+.poster strong{font-size:15px}
+.poster small{display:block;color:#bbb;margin-top:5px}
 .lock{display:inline-block;background:#333;padding:4px 7px;border-radius:4px;font-size:11px;margin-bottom:8px}
 .pricing{background:var(--panel);border:1px solid #333;border-radius:12px;padding:22px;max-width:520px}
-.price{font-size:36px;font-weight:bold;margin:8px 0}.muted{color:var(--muted);line-height:1.5}
+.price{font-size:36px;font-weight:bold;margin:8px 0}
+.muted{color:var(--muted);line-height:1.5}
 footer{padding:30px 6%;color:#888;border-top:1px solid #292929;font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}.dialog{background:#181818;border:1px solid #444;border-radius:12px;padding:24px;width:min(420px,100%)}
-input{width:100%;padding:13px;margin:8px 0 14px;background:#292929;border:1px solid #555;border-radius:5px;color:white}
-.close{float:right;background:#333}.notice{font-size:12px;color:#aaa;margin-top:12px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.modal.show{display:flex}
+.dialog{background:#181818;border:1px solid #444;border-radius:12px;padding:24px;width:min(420px,100%);max-height:90vh;overflow:auto}
+input,textarea{width:100%;padding:13px;margin:8px 0 14px;background:#292929;border:1px solid #555;border-radius:5px;color:white;font:inherit}
+textarea{min-height:110px;resize:vertical;overflow-wrap:anywhere}
+.close{float:right;background:#333}
+.notice{font-size:12px;color:#aaa;margin-top:12px;line-height:1.5}
+.status{font-size:14px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
+.secondary{background:#444;margin-top:8px}
 @media(max-width:600px){nav{display:none}.hero{padding-top:55px}.poster{height:175px}}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">CINEPLAY+</div>
- <nav><span>Início</span><span>Filmes</span><span>Séries</span><span>Minha lista</span></nav>
+ <nav>
+  <span>Início</span>
+  <span>Filmes</span>
+  <span>Séries</span>
+  <span>Minha lista</span>
+ </nav>
  <button onclick="openModal()">Entrar</button>
 </header>
+
 <main>
  <div class="hero">
   <div class="tag">SEU PRÓXIMO FILME COMEÇA AQUI</div>
@@ -41,6 +61,7 @@ input{width:100%;padding:13px;margin:8px 0 14px;background:#292929;border:1px so
   <p>Filmes e séries em um só lugar. Assine o CINEPLAY+ para acessar o catálogo completo.</p>
   <button onclick="document.querySelector('#planos').scrollIntoView({behavior:'smooth'})">Conhecer planos</button>
  </div>
+
  <section>
   <h2 class="section-title">Destaques</h2>
   <div class="grid">
@@ -49,31 +70,140 @@ input{width:100%;padding:13px;margin:8px 0 14px;background:#292929;border:1px so
    <div class="poster"><div><span class="lock">🔒 ASSINANTE</span><strong>Além do Horizonte</strong><small>Série • Drama</small></div></div>
    <div class="poster"><div><span class="lock">🔒 ASSINANTE</span><strong>Noite de Terror</strong><small>Filme • Terror</small></div></div>
   </div>
-  <p class="notice">Títulos e capas acima são exemplos ilustrativos. Adicione somente vídeos que você tenha direito de distribuir.</p>
+  <p class="notice">Títulos e capas são exemplos ilustrativos. Publique somente vídeos que você tenha direito de distribuir.</p>
  </section>
+
  <section id="planos">
   <h2 class="section-title">Escolha seu plano</h2>
   <div class="pricing">
-   <span class="tag">PLANO MENSAL</span><div class="price">R$ 19,90 <small style="font-size:14px;color:#aaa">/ mês</small></div>
-   <p class="muted">Acesso ao catálogo durante o período contratado. O acesso será liberado após a confirmação do pagamento.</p>
-   <button onclick="alert('A etapa de pagamento será ativada quando a conta do provedor de pagamentos e o backend estiverem configurados.')">Assinar agora</button>
-   <p class="notice">Pagamento ainda não está conectado nesta versão inicial.</p>
+   <span class="tag">PLANO MENSAL</span>
+   <div class="price">R$ 19,90 <small style="font-size:14px;color:#aaa">/ mês</small></div>
+   <p class="muted">Acesso ao catálogo durante o período contratado. A liberação dependerá da confirmação do pagamento.</p>
+   <button onclick="abrirPagamento()">Assinar agora</button>
+   <p class="notice">Pagamento via Pix. Esta versão ainda está em fase de testes.</p>
   </div>
  </section>
 </main>
-<footer>© 2026 CINEPLAY+. Plataforma demonstrativa em desenvolvimento. Conteúdo sujeito a licenciamento.</footer>
+
+<footer>
+ © 2026 CINEPLAY+. Plataforma em desenvolvimento. Conteúdo sujeito a licenciamento.
+</footer>
+
+<!-- TELA DE LOGIN DEMONSTRATIVA -->
 <div class="modal" id="login">
  <div class="dialog">
   <button class="close" onclick="closeModal()">Fechar</button>
   <h2>Entrar no CINEPLAY+</h2>
-  <label>E-mail</label><input type="email" placeholder="seuemail@exemplo.com">
-  <label>Senha</label><input type="password" placeholder="Sua senha">
-  <button onclick="alert('O login será conectado ao sistema seguro de contas na próxima etapa.')">Entrar</button>
-  <p class="notice">Cadastro e autenticação ainda precisam ser conectados a um servidor seguro.</p>
+  <label>E-mail</label>
+  <input type="email" placeholder="seuemail@exemplo.com">
+  <label>Senha</label>
+  <input type="password" placeholder="Sua senha">
+  <button onclick="alert('O sistema de contas ainda está em desenvolvimento.')">Entrar</button>
+  <p class="notice">O cadastro e a autenticação ainda serão conectados.</p>
  </div>
 </div>
+
+<!-- TELA DE PAGAMENTO -->
+<div class="modal" id="pagamento">
+ <div class="dialog">
+  <button class="close" onclick="fecharPagamento()">Fechar</button>
+  <h2>Assinar CINEPLAY+</h2>
+  <p class="muted">Plano mensal: <strong>R$ 19,90</strong></p>
+
+  <label for="emailPix">Seu e-mail</label>
+  <input id="emailPix" type="email" placeholder="seuemail@exemplo.com" autocomplete="email">
+
+  <button id="botaoPix" onclick="gerarPix()">Gerar Pix</button>
+
+  <div id="resultadoPix" hidden>
+   <p class="status" id="mensagemPix"></p>
+   <label for="codigoPix">Pix copia e cola</label>
+   <textarea id="codigoPix" readonly></textarea>
+   <button class="secondary" onclick="copiarPix()">Copiar código Pix</button>
+   <p class="notice">Depois de pagar, aguarde a confirmação. Não feche esta tela antes de copiar o código.</p>
+  </div>
+
+  <p class="notice" id="avisoPix">Use um e-mail válido. O pagamento será criado pelo servidor do CINEPLAY+.</p>
+ </div>
+</div>
+
 <script>
-function openModal(){document.getElementById('login').classList.add('show')}
-function closeModal(){document.getElementById('login').classList.remove('show')}
+const SERVIDOR = "https://cineplus-server.onrender.com";
+
+function openModal(){
+ document.getElementById("login").classList.add("show");
+}
+function closeModal(){
+ document.getElementById("login").classList.remove("show");
+}
+function abrirPagamento(){
+ document.getElementById("pagamento").classList.add("show");
+}
+function fecharPagamento(){
+ document.getElementById("pagamento").classList.remove("show");
+}
+
+async function gerarPix(){
+ const email = document.getElementById("emailPix").value.trim();
+ const botao = document.getElementById("botaoPix");
+ const resultado = document.getElementById("resultadoPix");
+ const mensagem = document.getElementById("mensagemPix");
+ const codigo = document.getElementById("codigoPix");
+ const aviso = document.getElementById("avisoPix");
+
+ if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  aviso.textContent = "Digite um e-mail válido para continuar.";
+  return;
+ }
+
+ botao.disabled = true;
+ botao.textContent = "Gerando Pix...";
+ resultado.hidden = true;
+ aviso.textContent = "Conectando ao servidor. Aguarde...";
+
+ try{
+  const resposta = await fetch(SERVIDOR + "/criar-pix", {
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({email:email})
+  });
+
+  const dados = await resposta.json();
+
+  if(!resposta.ok){
+   throw new Error(dados.erro || "Não foi possível gerar o Pix.");
+  }
+
+  if(!dados.pix){
+   throw new Error("O servidor não retornou o código Pix.");
+  }
+
+  codigo.value = dados.pix;
+  mensagem.textContent = "Solicitação criada. ID do pagamento: " + dados.id + ". Copie o código abaixo para pagar.";
+  resultado.hidden = false;
+  aviso.textContent = "Pix gerado. A confirmação do pagamento ainda não está conectada ao site.";
+
+ }catch(erro){
+  aviso.textContent = "Não foi possível gerar o Pix: " + erro.message + " Tente novamente em instantes.";
+ }finally{
+  botao.disabled = false;
+  botao.textContent = "Gerar Pix";
+ }
+}
+
+async function copiarPix(){
+ const campo = document.getElementById("codigoPix");
+ try{
+  await navigator.clipboard.writeText(campo.value);
+  alert("Código Pix copiado!");
+ }catch(erro){
+  campo.select();
+  campo.setSelectionRange(0, campo.value.length);
+  const copiou = document.execCommand("copy");
+  alert(copiou ? "Código Pix copiado!" : "Selecione e copie o código manualmente.");
+ }
+}
 </script>
-</body></html>
+
+</body>
+</html>
